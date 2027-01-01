@@ -1,6 +1,7 @@
 package com.abdulaziz.masrofati.data.local.dao
 
 import androidx.room3.Dao
+import androidx.room3.Insert
 import androidx.room3.Query
 import com.abdulaziz.masrofati.data.local.entity.ExpenseEntity
 import kotlinx.coroutines.flow.Flow
@@ -15,4 +16,7 @@ interface ExpenseDao {
 
     @Query("UPDATE expenses SET categoryId = :categoryId WHERE id = :expenseId")
     suspend fun updateExpenseCategory(expenseId: Long, categoryId: Long)
+
+    @Insert
+    suspend fun insertAll(expenses: List<ExpenseEntity>)
 }
