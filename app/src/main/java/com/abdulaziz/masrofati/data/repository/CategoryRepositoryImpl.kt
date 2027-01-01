@@ -6,8 +6,10 @@ import com.abdulaziz.masrofati.domain.model.Category
 import com.abdulaziz.masrofati.domain.repository.CategoryRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import javax.inject.Inject
 
-class CategoryRepositoryImpl(
+
+class CategoryRepositoryImpl @Inject constructor (
     private val categoryDao: CategoryDao
 ): CategoryRepository {
     override fun observeCategories(): Flow<List<Category>> {
